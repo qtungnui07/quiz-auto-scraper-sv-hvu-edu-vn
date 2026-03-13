@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "HVU Question Bank",
+  "version": "1.0",
+  "description": "Auto scan quiz questions",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "host_permissions": [
+    "*://sinhvien.hvu.edu.vn/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://sinhvien.hvu.edu.vn/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
