@@ -1,10 +1,12 @@
-name: Build Extension Zip
+name: Build and Release Extension
 
 on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -22,8 +24,7 @@ jobs:
             -x ".github/*" \
             -x "build/*"
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: hvu-question-bank-${{ github.ref_name }}
-          path: build/hvu-question-bank-${{ github.ref_name }}.zip
+          files: build/hvu-question-bank-${{ github.ref_name }}.zip
